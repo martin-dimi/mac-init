@@ -54,7 +54,4 @@ done
 # secrets (gitignored)
 [[ -f "$REPO/zsh/secrets.sh" ]] || cp "$REPO/zsh/secrets.template.sh" "$REPO/zsh/secrets.sh"
 
-# Fonts
-cp -n "$REPO"/fonts/jetbrains-mono/JetBrainsMonoNerdFontMono-*.ttf "$REPO"/fonts/cascadia-code/*.ttf "$HOME/Library/Fonts/" 2>/dev/null || true
-
 echo "Done. Install Rex (https://www.superlogical.com/rex/docs/installation) and open it. Fill in ~/.config/zsh/secrets.sh, then launch nvim once to bootstrap plugins."

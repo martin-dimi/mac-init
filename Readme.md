@@ -8,7 +8,6 @@
 * `zsh` + `starship.toml` - shell and prompt
 * `aerospace` - window manager
 * `claude` + `opencode` - AI stuff
-* `fonts` - JetBrains Mono and Cascadia Code
 
 ## Install
 ```bash
