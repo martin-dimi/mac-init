@@ -17,6 +17,3 @@ export NORD_SOCKS_PASS=
 # Other
 export RESEND_API_KEY=
 
-
-# push notifications for server/jobs, e.g. https://ntfy.sh/<random-topic>
-export NTFY_URL=""

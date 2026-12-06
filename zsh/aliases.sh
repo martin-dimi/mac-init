@@ -15,6 +15,6 @@ alias nconf='cd ~/.config/nvim'
 
 alias src='source ~/.config/zsh/.zshrc'
 alias zshrc='vim ~/.config/zsh/.zshrc'
-alias aliases='vim ~/.config/zsh/aliases'
+alias aliases='vim ~/.config/zsh/aliases.sh'
 
 alias cheat='nvim $HOME/.config/cheat.md'
