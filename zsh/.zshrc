@@ -31,6 +31,9 @@ zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-autosuggestions
 zinit light zsh-users/zsh-syntax-highlighting
 
+# Loading nvm is slow, so wait until it's used and put the default node on the PATH
+export NVM_LAZY_LOAD=true NVM_NO_USE=true
+() { (( $# )) && path=($1 $path) } ~/.nvm/versions/node/v$(cat ~/.nvm/alias/default 2>/dev/null)*/bin(NnOn)
 export NVM_COMPLETION=true
 export NVM_SYMLINK_CURRENT="true"
 zinit wait lucid light-mode for lukechilds/zsh-nvm
