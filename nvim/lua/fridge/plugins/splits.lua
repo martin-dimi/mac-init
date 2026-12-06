@@ -5,6 +5,7 @@ end
 
 return {
 	"mrjones2014/smart-splits.nvim",
+	tag = "v2.1.1-final", -- v3 moved at_edge
 	lazy = false,
 	config = function()
 		local splits = require("smart-splits")

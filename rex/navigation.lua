@@ -1,6 +1,6 @@
 -- ctrl+h/j/k/l moves between Rex panes.
 -- In nvim the key goes to nvim instead, which moves between its own splits and
--- runs `rex focus` at the edge (see nvim/lua/fridge/plugins/tmux.lua).
+-- runs `rex focus` at the edge (see nvim/lua/fridge/plugins/splits.lua).
 
 local editors = { vi = true, vim = true, nvim = true }
 

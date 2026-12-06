@@ -10,15 +10,8 @@ return {
 			},
 		},
 		cli = {
-			mux = {
-				backend = "wezterm",
-				enabled = true,
-				create = "split",
-				split = {
-					-- split toward whichever axis has more space
-					vertical = vim.o.lines * 2 > vim.o.columns,
-				},
-			},
+			-- no Rex backend, so CLIs open in an nvim split
+			mux = { enabled = false },
 		},
 	},
 	keys = {

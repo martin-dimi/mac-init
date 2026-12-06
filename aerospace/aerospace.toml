@@ -170,7 +170,7 @@ alt-shift-l = ['join-with right', 'mode main']
 if.app-id = 'com.google.Chrome'
 run = 'move-node-to-workspace 1'
 [[on-window-detected]]
-if.app-id = 'com.github.wez.wezterm'
+if.app-id = 'com.superlogical.rex'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
