@@ -1,9 +1,16 @@
+-- At the edge of nvim, carry on into the next Rex pane
+local function focus_rex_pane(ctx)
+	vim.system({ "rex", "focus", ctx.direction })
+end
+
 return {
 	"mrjones2014/smart-splits.nvim",
 	lazy = false,
 	config = function()
 		local splits = require("smart-splits")
-		splits.setup()
+		splits.setup({
+			at_edge = vim.env.TERM_PROGRAM == "rex" and focus_rex_pane or nil,
+		})
 
 		vim.keymap.set("n", "<C-h>", splits.move_cursor_left)
 		vim.keymap.set("n", "<C-j>", splits.move_cursor_down)
