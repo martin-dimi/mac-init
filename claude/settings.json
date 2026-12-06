@@ -29,7 +29,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "enabledPlugins": {
     "superpowers@claude-plugins-official": false,
     "commit-commands@claude-plugins-official": false,
@@ -44,7 +44,10 @@
     "cc-plugin-you-should-know@builtin": true,
     "revenuecat@claude-plugins-official": true,
     "brand-voice@synced": false,
-    "design@synced": false
+    "design@synced": false,
+    "orchestrate@6kills": true,
+    "relentless@6kills": true,
+    "prism@6kills": true
   },
   "extraKnownMarketplaces": {
     "web-asset-generator-marketplace": {
@@ -71,6 +74,12 @@
         "source": "github",
         "repo": "rorkai/app-store-connect-cli-skills"
       }
+    },
+    "6kills": {
+      "source": {
+        "source": "github",
+        "repo": "ristllin/6kills"
+      }
     }
   },
   "effortLevel": "xhigh",
@@ -79,7 +88,10 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
     }
   },
   "tui": "default",
@@ -98,5 +110,19 @@
         "mcp"
       ]
     }
+  },
+  "inputNeededNotifEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
