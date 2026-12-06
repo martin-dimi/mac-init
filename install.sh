@@ -41,15 +41,9 @@ fi
 
 # Claude Code: my config lives here, machine state (sessions, memory, auth) stays in ~/.claude
 link claude/settings.json "$HOME/.claude/settings.json"
-link claude/CLAUDE.md     "$HOME/.claude/CLAUDE.md"
 
-# skills from the separate ~/Projects/skills repo
-mkdir -p "$HOME/.claude/skills"
-for s in monorepo-structure reddit youtube-research; do
-  if [[ -d "$HOME/Projects/skills/skills/$s" ]]; then
-    ln -sfn "$HOME/Projects/skills/skills/$s" "$HOME/.claude/skills/$s"
-  fi
-done
+# Agent instructions, context and skills are in a separate private repo
+if [[ -x "$HOME/agents/link.sh" ]]; then "$HOME/agents/link.sh"; fi
 
 # secrets (gitignored)
 [[ -f "$REPO/zsh/secrets.sh" ]] || cp "$REPO/zsh/secrets.template.sh" "$REPO/zsh/secrets.sh"

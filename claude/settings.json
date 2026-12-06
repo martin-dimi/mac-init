@@ -38,7 +38,6 @@
     "claude-md-management@claude-plugins-official": false,
     "linear@claude-plugins-official": false,
     "code-simplifier@claude-plugins-official": false,
-    "posthog@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": false,
     "humanizer@skills-dir": false,
     "cc-plugin-you-should-know@builtin": true,
@@ -55,13 +54,6 @@
         "source": "github",
         "repo": "alonw0/web-asset-generator"
       }
-    },
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
-      },
-      "autoUpdate": true
     },
     "expo-plugins": {
       "source": {
@@ -118,7 +110,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
           }
         ]
