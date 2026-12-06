@@ -4,7 +4,14 @@ return {
 		"reklai/colorrex.nvim",
 		lazy = false,
 		priority = 1000,
-		opts = {},
+		opts = {
+			groups = {
+				-- Same background for the explorer and pickers as the editor
+				SnacksPicker = { link = "Normal" },
+				SnacksPickerBorder = { fg = "border" },
+				SnacksPickerTitle = { fg = "accent", bold = true },
+			},
+		},
 	},
 	{
 		"rebelot/kanagawa.nvim",

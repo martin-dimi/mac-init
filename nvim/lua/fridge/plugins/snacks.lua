@@ -126,6 +126,11 @@ return {
 			desc = "File Explorer",
 		},
 		{
+			"<leader>.",
+			function() Snacks.explorer() end,
+			desc = "File Explorer",
+		},
+		{
 			"<leader><space>",
 			function()
 				Snacks.picker.buffers({

@@ -31,6 +31,18 @@ keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer
 keymap.set("n", "<leader>bk", "<cmd>bp<BAR>bd#<CR>", { desc = "Kill current buffer without closing window" })
 keymap.set("n", "<leader>br", "<cmd>e!<CR>", { desc = "Refresh current buffer from disk" })
 
+-- Copy current file path relative to project root
+keymap.set("n", "<leader>fY", function()
+	-- Get the current buffer's file path
+	local current_file = vim.fn.expand("%:p")
+	-- Get the relative path
+	local relative_path = vim.fn.fnamemodify(current_file, ":.")
+	-- Copy to clipboard
+	vim.fn.setreg("+", relative_path)
+	-- Notify user
+	vim.notify("Copied: " .. relative_path, vim.log.levels.INFO)
+end, { desc = "Copy File Path" })
+
 -- Spell check (add word and fix spelling to first suggestion)
 keymap.set("n", "<leader>csa", "zg", { desc = "Add word to spellcheck" })
 keymap.set("n", "<leader>csf", "1z=", { desc = "Fix spelling" })

@@ -20,10 +20,8 @@ return {
 					statusline = {
 						"alfa-nvim",
 						"help",
-						"neo-tree",
 						"Trouble",
 						"spectre_panel",
-						"toggleterm",
 					},
 					winbar = {},
 				},
@@ -73,7 +71,7 @@ return {
 				lualine_z = {},
 			},
 			tabline = {},
-			extensions = { "neo-tree", "lazy" },
+			extensions = { "lazy" },
 		})
 	end,
 }
