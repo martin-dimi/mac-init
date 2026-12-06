@@ -28,7 +28,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 brew bundle --file="$REPO/Brewfile"
 
 # ~/.config links
-for d in nvim wezterm zsh git opencode claude; do link "$d" "$CONFIG/$d"; done
+for d in nvim rex zsh git opencode claude; do link "$d" "$CONFIG/$d"; done
 link aerospace/aerospace.toml "$CONFIG/aerospace/aerospace.toml"
 link starship.toml            "$CONFIG/starship.toml"
 link cheat.md                 "$CONFIG/cheat.md"
@@ -42,14 +42,9 @@ fi
 # Claude Code: my config lives here, machine state (sessions, memory, auth) stays in ~/.claude
 link claude/settings.json "$HOME/.claude/settings.json"
 link claude/CLAUDE.md     "$HOME/.claude/CLAUDE.md"
-link claude/agents        "$HOME/.claude/agents"
-for s in "$REPO"/claude/skills/*/; do
-  s="$(basename "$s")"
-  link "claude/skills/$s" "$HOME/.claude/skills/$s"
-done
-(cd "$REPO/claude/skills/brand-exploration/scripts" && npm install --silent)
 
 # skills from the separate ~/Projects/skills repo
+mkdir -p "$HOME/.claude/skills"
 for s in monorepo-structure reddit youtube-research; do
   if [[ -d "$HOME/Projects/skills/skills/$s" ]]; then
     ln -sfn "$HOME/Projects/skills/skills/$s" "$HOME/.claude/skills/$s"
@@ -62,4 +57,4 @@ done
 # Fonts
 cp -n "$REPO"/fonts/jetbrains-mono/JetBrainsMonoNerdFontMono-*.ttf "$REPO"/fonts/cascadia-code/*.ttf "$HOME/Library/Fonts/" 2>/dev/null || true
 
-echo "Done. Open a new terminal. Fill in ~/.config/zsh/secrets.sh, then launch nvim once to bootstrap plugins."
+echo "Done. Install Rex (https://www.superlogical.com/rex/docs/installation) and open it. Fill in ~/.config/zsh/secrets.sh, then launch nvim once to bootstrap plugins."
