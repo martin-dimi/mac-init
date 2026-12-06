@@ -1,37 +1,14 @@
 return {
+	-- Follows whatever theme Rex is using
 	{
-		"rebelot/kanagawa.nvim",
+		"reklai/colorrex.nvim",
 		lazy = false,
 		priority = 1000,
-		opts = {
-			-- nvim picks up dark or light from the terminal
-			background = {
-				dark = "wave", -- dragon is very cool
-				light = "lotus",
-			},
-			overrides = function(colors)
-				local theme = colors.theme
-				return {
-					Pmenu = { fg = theme.ui.shade0, bg = theme.ui.bg_p1 }, -- add `blend = vim.o.pumblend` to enable transparency,,
-					PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
-					PmenuSbar = { bg = theme.ui.bg_m1 },
-					PmenuThumb = { bg = "#C0A36E" },
-				}
-			end,
-			colors = {
-				theme = {
-					all = {
-						ui = {
-							bg_gutter = "none",
-						},
-					},
-				},
-			},
-		},
-		config = function(_, opts)
-			require("kanagawa").setup(opts)
-			vim.cmd.colorscheme("kanagawa")
-		end,
+		opts = {},
+	},
+	{
+		"rebelot/kanagawa.nvim",
+		lazy = true,
 	},
 	{
 		"webhooked/kanso.nvim",
