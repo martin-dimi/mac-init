@@ -53,7 +53,7 @@ bindkey '^n' history-search-backward
 bindkey '^p' history-search-forward
 
 source $ZDOTDIR/aliases.sh
-[ -f $HOME/.config/claude/env.sh ] && source $HOME/.config/claude/env.sh
+[ -f ${ZDOTDIR:A:h}/claude/env.sh ] && source ${ZDOTDIR:A:h}/claude/env.sh
 
 eval "$(starship init zsh)"
 eval "$(zoxide init --cmd cd zsh)"
