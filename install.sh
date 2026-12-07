@@ -27,6 +27,12 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew bundle --file="$REPO/Brewfile"
 
+# Rust toolchain (+ rust-analyzer for nvim, matched to the toolchain)
+"$(brew --prefix rustup)/bin/rustup" toolchain install stable -c rust-analyzer -c rust-src
+
+# Python LSP for nvim
+uv tool install ty
+
 # ~/.config links
 for d in nvim rex zsh git opencode claude; do link "$d" "$CONFIG/$d"; done
 link aerospace/aerospace.toml "$CONFIG/aerospace/aerospace.toml"

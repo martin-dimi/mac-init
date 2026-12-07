@@ -69,4 +69,14 @@ vim.filetype.add({
 	extension = {
 		mdx = "markdown",
 	},
+	-- Helm chart templates: yaml/tpl under templates/ next to a Chart.yaml
+	pattern = {
+		[".*/templates/.*%.ya?ml"] = function(path)
+			if vim.fs.root(path, "Chart.yaml") then return "helm" end
+			return "yaml"
+		end,
+		[".*/templates/.*%.tpl"] = function(path)
+			if vim.fs.root(path, "Chart.yaml") then return "helm" end
+		end,
+	},
 })

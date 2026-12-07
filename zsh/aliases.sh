@@ -18,3 +18,4 @@ alias zshrc='vim ~/.config/zsh/.zshrc'
 alias aliases='vim ~/.config/zsh/aliases.sh'
 
 alias cheat='nvim $HOME/.config/cheat.md'
+alias k='kubectl'

@@ -24,6 +24,7 @@ return {
 					go = { "gofmt", "goimports" },
 					sql = { "sqlfmt" },
 					lua = { "stylua" },
+					rust = { "rustfmt" },
 
 					astro = js_like,
 					javascript = js_like,

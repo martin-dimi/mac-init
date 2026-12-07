@@ -1,5 +1,6 @@
 source $ZDOTDIR/paths.sh
 [ -f $ZDOTDIR/secrets.sh ] && source $ZDOTDIR/secrets.sh
+[ -f $ZDOTDIR/humanoid.sh ] && source $ZDOTDIR/humanoid.sh
 
 export EDITOR='nvim'
 bindkey -e # before the plugins, they bind keys too
@@ -40,7 +41,8 @@ zinit wait lucid light-mode for lukechilds/zsh-nvm
 
 # History
 HISTSIZE=5000
-HISTFILE=$ZDOTDIR/.zsh_history
+# Linux VMs mount this repo; keep their history separate from the Mac's
+[[ $OSTYPE == darwin* ]] && HISTFILE=$ZDOTDIR/.zsh_history || HISTFILE=$HOME/.zsh_history
 SAVEHIST=$HISTSIZE
 setopt sharehistory
 setopt hist_ignore_space

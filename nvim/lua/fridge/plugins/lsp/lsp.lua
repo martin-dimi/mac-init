@@ -68,7 +68,19 @@ return {
 			},
 		})
 
-		-- TODO: ty LSP for Python (not in mason yet)
+		-- Rust: always run stable's rust-analyzer, so projects pinning a toolchain without
+		-- the rust-analyzer component (rust-toolchain.toml) still work. Builds use the pinned cargo.
+		vim.lsp.config("rust_analyzer", {
+			cmd = { "rustup", "run", "stable", "rust-analyzer" },
+			settings = {
+				["rust-analyzer"] = {
+					check = { command = "clippy" },
+				},
+			},
+		})
+		vim.lsp.enable("rust_analyzer")
+
+		-- Python: ty (Astral's type checker/LSP), installed with `uv tool install ty`
 		vim.lsp.enable("ty")
 		require("mason-tool-installer").setup({
 			ensure_installed = {

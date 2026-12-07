@@ -94,6 +94,9 @@ return {
 				},
 			},
 			sources = {
+				-- show dotfiles/dirs (e.g. .github/workflows); .git and gitignored files stay hidden
+				files = { hidden = true },
+				grep = { hidden = true },
 				explorer = {
 					win = {
 						list = {
@@ -236,7 +239,20 @@ return {
 		{
 			"<leader>go",
 			function() Fridge.open_in_github() end,
-			desc = "Lazygit",
+			mode = { "n", "v" },
+			desc = "Open in GitHub",
+		},
+		{
+			"<leader>gy",
+			function() Fridge.copy_github_url() end,
+			mode = { "n", "v" },
+			desc = "Copy GitHub URL (current branch)",
+		},
+		{
+			"<leader>gY",
+			function() Fridge.copy_github_url("main") end,
+			mode = { "n", "v" },
+			desc = "Copy GitHub URL (main)",
 		},
 		{
 			"<leader>gb",
