@@ -9,3 +9,5 @@ export GEM_HOME=$HOME/.gem
 export RUST="/opt/homebrew/opt/rustup"
 
 export PATH=$GOPATH/bin:${DENO_INSTALL}/bin:${LOCAL_BIN}:${CARGO_HOME}/bin:$BUN/bin:$GEM_HOME/bin:${RUST}/bin:$PATH
+
+export PI_CODING_AGENT_DIR="$HOME/.config/agents/pi"
