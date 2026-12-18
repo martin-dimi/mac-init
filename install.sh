@@ -49,7 +49,7 @@ fi
 link claude/settings.json "$HOME/.claude/settings.json"
 
 # Agent instructions, context and skills are in a separate private repo
-if [[ -x "$HOME/agents/link.sh" ]]; then "$HOME/agents/link.sh"; fi
+if [[ -x "$HOME/.config/agents/link.sh" ]]; then "$HOME/.config/agents/link.sh"; fi
 
 # secrets (gitignored)
 [[ -f "$REPO/zsh/secrets.sh" ]] || cp "$REPO/zsh/secrets.template.sh" "$REPO/zsh/secrets.sh"
