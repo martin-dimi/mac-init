@@ -1,3 +1,6 @@
+config-version = 2
+persistent-workspaces = ["1", "2", "3", "4", "5", "B", "C", "D", "M", "N", "P", "T"]
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
@@ -137,7 +140,6 @@ alt-shift-c = 'move-node-to-workspace C' # Chat apps
 alt-shift-d = 'move-node-to-workspace D' # Development
 alt-shift-n = 'move-node-to-workspace N' # Notes
 alt-shift-p = 'move-node-to-workspace P' # Productivity
-alt-shift-s = 'move-node-to-workspace S' # Spotify
 alt-shift-t = 'move-node-to-workspace T' # Terminal
 alt-shift-m = 'move-node-to-workspace M' # Music
 
