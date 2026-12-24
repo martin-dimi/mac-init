@@ -57,4 +57,4 @@ if [[ -x "$HOME/.config/agents/link.sh" ]]; then "$HOME/.config/agents/link.sh";
 # secrets (gitignored)
 [[ -f "$REPO/zsh/secrets.sh" ]] || cp "$REPO/zsh/secrets.template.sh" "$REPO/zsh/secrets.sh"
 
-echo "Done. Install Rex (https://www.superlogical.com/rex/docs/installation) and open it. Fill in ~/.config/zsh/secrets.sh, then launch nvim once to bootstrap plugins."
+echo "Done. Install Rex (https://www.superlogical.com/rex/docs/installation) and open it. Fill in ~/.config/zsh/secrets.sh, then launch nvim once to bootstrap plugins. Run hex (pi) and /login, it installs its extensions on first start."

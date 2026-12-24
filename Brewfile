@@ -14,6 +14,9 @@ brew "awscli"
 brew "sshpass"
 brew "kubectx"
 
+# agents
+brew "pi-coding-agent"
+
 # neovim (+ what its plugins/LSPs expect)
 brew "neovim"
 brew "lazygit"

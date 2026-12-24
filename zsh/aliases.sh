@@ -19,3 +19,5 @@ alias aliases='vim ~/.config/zsh/aliases.sh'
 
 alias cheat='nvim $HOME/.config/cheat.md'
 alias k='kubectl'
+
+alias hex='pi' # my pi setup, lives in the agents repo
