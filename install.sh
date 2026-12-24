@@ -6,8 +6,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="$HOME/.config"
 mkdir -p "$CONFIG"
 
-link() { # link <repo-relative src> <dest>
-  local src="$REPO/$1" dest="$2"
+link() { # link <src, absolute or repo-relative> <dest>
+  local src="$1" dest="$2"
+  [[ "$src" == /* ]] || src="$REPO/$src"
   if [[ "$src" == "$dest" || ( -L "$dest" && "$(readlink "$dest")" == "$src" ) ]]; then
     echo "ok      $dest"; return
   fi
@@ -48,7 +49,9 @@ fi
 # Claude Code: my config lives here, machine state (sessions, memory, auth) stays in ~/.claude
 link claude/settings.json "$HOME/.claude/settings.json"
 
-# Agent instructions, context and skills are in a separate private repo
+# Agent instructions, context and skills are in a separate private repo, cloned next to this one
+AGENTS="$(dirname "$REPO")/agents"
+if [[ -x "$AGENTS/link.sh" ]]; then link "$AGENTS" "$CONFIG/agents"; fi
 if [[ -x "$HOME/.config/agents/link.sh" ]]; then "$HOME/.config/agents/link.sh"; fi
 
 # secrets (gitignored)

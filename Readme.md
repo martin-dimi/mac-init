@@ -11,9 +11,13 @@
 
 ## Install
 ```bash
+mkdir -p ~/Projects && cd ~/Projects
+git clone git@github.com:martin-dimi/agents.git # private, optional
 git clone git@github.com:martin-dimi/mac-init.git
 ./mac-init/install.sh
 ```
+It symlinks everything into `~/.config`, including `agents` if it's cloned next to this repo.
+
 Then install [Rex](https://www.superlogical.com/rex/docs/installation) and fill in `~/.config/zsh/secrets.sh`.
 
 ## Screenshots
