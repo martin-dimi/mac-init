@@ -6,6 +6,7 @@ export NANOGPT_API_KEY=
 
 # MCP Servers
 export CONTEXT7_API_KEY=
+export PLAYWRIGHT_MCP_EXTENSION_TOKEN=
 
 # Personal deployments
 export DOKPLOY_URL=
