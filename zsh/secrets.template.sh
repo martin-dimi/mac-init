@@ -8,6 +8,9 @@ export NANOGPT_API_KEY=
 export CONTEXT7_API_KEY=
 export PLAYWRIGHT_MCP_EXTENSION_TOKEN=
 
+# Web search (pi-web-access)
+export EXA_API_KEY=
+
 # Personal deployments
 export DOKPLOY_URL=
 export DOKPLOY_API_KEY=
