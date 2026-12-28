@@ -1,6 +1,7 @@
 source $ZDOTDIR/paths.sh
 [ -f $ZDOTDIR/secrets.sh ] && source $ZDOTDIR/secrets.sh
 [ -f $ZDOTDIR/humanoid.sh ] && source $ZDOTDIR/humanoid.sh
+[ -f $ZDOTDIR/olympus.sh ] && source $ZDOTDIR/olympus.sh
 
 export EDITOR='nvim'
 bindkey -e # before the plugins, they bind keys too
